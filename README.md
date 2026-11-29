@@ -68,9 +68,9 @@
 
 ### Licensing & Trial
 - **14-day free trial** — Starts automatically on first-run setup; full functionality except backup/restore
-- **LemonSqueezy integration** — License keys validated via LemonSqueezy License API with machine binding
+- **Freemius licensing** — License keys sold and validated through Freemius, bound to your installation
 - **Activation limit** — Each key activates on one installation; deactivate to move to a new machine
-- **Periodic validation** — Background check every 7 days confirms license status with LemonSqueezy
+- **Periodic validation** — Background check every 7 days confirms license status with Freemius
 - **30-day grace period** — Offline installations continue working for 30 days between validations
 - **Subscription management** — Expiry, cancellation, and admin-disabled states detected automatically
 
@@ -167,14 +167,14 @@ PatchPilot includes a **14-day free trial** with full functionality (except back
 | Monthly | $5.99/month |
 | Annual | $39.99/year (save 44%) |
 
-Purchase at **[getpatchpilot.app](https://getpatchpilot.app)** or via the PatchPilot store at `patchpilot.lemonsqueezy.com`.
+Purchase at **[getpatchpilot.app](https://getpatchpilot.app)**. Checkout and billing are handled by Freemius, which emails you the license key. Every purchase has a 30-day money-back guarantee.
 
 ### Activating a License
 
-1. Purchase a subscription — you'll receive a license key (UUID format)
+1. Purchase a subscription — Freemius emails you a license key
 2. Open **Settings → License** in PatchPilot
 3. Enter the key and click **Activate**
-4. PatchPilot validates the key with LemonSqueezy and binds it to your installation
+4. PatchPilot validates the key with Freemius and binds it to your installation
 
 Each key activates on **one installation**. To move your license to a new machine, deactivate it first in Settings → License, then re-activate on the new installation.
 
@@ -319,7 +319,7 @@ GET  /api/backup/health        Backup health info
 ### License
 ```
 GET  /api/license/status       Trial/license status
-POST /api/license/activate     Activate license key (LemonSqueezy)
+POST /api/license/activate     Activate license key (Freemius)
 POST /api/license/deactivate   Deactivate and free activation slot
 POST /api/license/validate     Manual re-validation
 ```
@@ -352,7 +352,7 @@ patchpilot/
 │   ├── app.py, ansible_runner.py, database.py, auth.py, rbac.py
 │   ├── settings_api.py, schedules_api.py, setup_api.py
 │   ├── backup_restore.py, uninstall_api.py, update_checker.py
-│   ├── license.py              # Trial/license management (LemonSqueezy)
+│   ├── license.py              # Trial/license management (Freemius)
 │   └── encryption_utils.py, requirements.txt
 ├── frontend/                   # Static HTML/JS/CSS dashboard
 ├── k8s/                        # Kubernetes manifests + installer
