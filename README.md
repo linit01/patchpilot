@@ -165,7 +165,7 @@ PatchPilot includes a **14-day free trial** with full functionality (except back
 | Plan | Price |
 |------|-------|
 | Monthly | $5.99/month |
-| Annual | $49/year (save 32%) |
+| Annual | $39.99/year (save 44%) |
 
 Purchase at **[getpatchpilot.app](https://getpatchpilot.app)** or via the PatchPilot store at `patchpilot.lemonsqueezy.com`.
 

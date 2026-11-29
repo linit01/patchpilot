@@ -65,7 +65,7 @@ PatchPilot fills the middle ground:
 - **Real-time** — live WebSocket streaming of Ansible task output, so a stuck patch shows you *which* package is stuck.
 - **Encrypted at rest** — SSH private keys and sudo passwords stored with Fernet (AES-256). The key lives in an environment variable, never the database.
 - **Self-hosted** — your hosts, your network, your data. No SaaS, no agent phoning home.
-- **Cheap** — $5.99/month or $49/year after a 14-day free trial. No per-host pricing.
+- **Cheap** — $5.99/month or $39.99/year after a 14-day free trial. No per-host pricing.
 
 ## How it compares
 
@@ -77,7 +77,7 @@ PatchPilot fills the middle ground:
 | Agentless | ✅ | ✅ | ✅ | ❌ |
 | Scheduled windows | ✅ | crontab | ✅ | ✅ |
 | Real-time mobile app | ✅ | ❌ | ❌ | ⚠️ |
-| Price (50 hosts) | $49/yr | free | free (your time) | $$$ |
+| Price (50 hosts) | $39.99/yr | free | free (your time) | $$$ |
 
 ---
 
@@ -330,7 +330,7 @@ The backend re-validates every 7 days. If the provider is unreachable, you get a
 
 ### Buying
 
-[getpatchpilot.app](https://getpatchpilot.app) — $5.99/month or $49/year (no per-host pricing).
+[getpatchpilot.app](https://getpatchpilot.app) — $5.99/month or $39.99/year (no per-host pricing).
 
 ## 10. Advanced settings
 

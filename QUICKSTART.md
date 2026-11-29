@@ -232,7 +232,7 @@ PatchPilot includes a **14-day free trial**. After the trial, a license key is r
 
 ### Purchase a License
 
-Visit **[getpatchpilot.app](https://getpatchpilot.app)** — $5.99/month or $49/year.
+Visit **[getpatchpilot.app](https://getpatchpilot.app)** — $5.99/month or $39.99/year.
 
 ### Activate
 
