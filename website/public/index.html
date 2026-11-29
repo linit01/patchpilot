@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PatchPilot — Patch Management for Linux, macOS &amp; Windows</title>
+<meta name="description" content="Self-hosted, agentless patch management for mixed Linux, macOS and Windows fleets. apt, dnf, brew, softwareupdate, Mac App Store, winget and Windows Update from one dashboard. Deploy with Docker Compose or Kubernetes in minutes.">
+<meta property="og:title" content="PatchPilot — Patch Management for Linux, macOS &amp; Windows">
+<meta property="og:description" content="Agentless, self-hosted patching for mixed fleets — including your Macs. One dashboard, nothing to install on your hosts.">
+<meta property="og:url" content="https://getpatchpilot.app/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://getpatchpilot.app/">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0e14;--bg2:#111820;--bg3:#1a2230;
+  --amber:#e8993e;--amber-dim:#b06e25;--amber-glow:#e8993e33;
+  --teal:#3ec8c8;--teal-dim:#2a8a8a;
+  --red:#e85454;--green:#3ec86e;
+  --text:#d4d8de;--text-dim:#7a8494;--text-bright:#f0f2f5;
+  --border:#1e2a38;--border-accent:#e8993e44;
+  --font-display:'Chakra Petch',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+
+.lcars-bar{height:4px;background:linear-gradient(90deg,var(--amber) 0%,var(--amber) 30%,var(--teal) 30%,var(--teal) 55%,var(--amber-dim) 55%,var(--amber-dim) 75%,var(--teal-dim) 75%,var(--teal-dim) 100%);border-radius:2px}
+
+header{max-width:1000px;margin:0 auto;padding:48px 24px 0}
+.logo-row{display:flex;align-items:center;gap:16px;margin-bottom:32px}
+.logo-row img{width:52px;height:52px;border-radius:12px}
+.logo-row h1{font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--text-bright);letter-spacing:1px}
+.logo-row span{font-family:var(--font-display);font-size:13px;color:var(--amber);background:var(--amber-glow);padding:2px 10px;border-radius:4px;letter-spacing:1.5px;text-transform:uppercase}
+
+.hero-text{font-size:42px;font-family:var(--font-display);font-weight:600;color:var(--text-bright);line-height:1.2;margin:24px 0 16px;max-width:700px}
+.hero-sub{font-size:18px;color:var(--text-dim);max-width:600px;margin-bottom:40px}
+
+.install-block{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px 28px;margin-bottom:48px;max-width:680px;position:relative}
+.install-block::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--amber);border-radius:12px 12px 0 0}
+.install-label{font-family:var(--font-display);font-size:13px;color:var(--amber);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px}
+.install-cmd{font-family:'SF Mono','Fira Code',monospace;font-size:15px;color:var(--teal);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;transition:border-color .2s}
+.install-cmd:hover{border-color:var(--teal-dim)}
+.install-cmd code{flex:1;overflow-x:auto;white-space:nowrap}
+.install-cmd .copy-btn{background:none;border:1px solid var(--border);color:var(--text-dim);font-size:12px;padding:4px 10px;border-radius:6px;cursor:pointer;font-family:var(--font-display);letter-spacing:.5px;transition:all .2s;white-space:nowrap}
+.install-cmd .copy-btn:hover{border-color:var(--teal);color:var(--teal)}
+.install-cmd .copy-btn.copied{border-color:var(--green);color:var(--green)}
+.install-tabs{display:flex;gap:0;margin-bottom:14px}
+.install-tab{font-family:var(--font-display);font-size:13px;letter-spacing:.5px;padding:6px 16px;border:1px solid var(--border);background:none;color:var(--text-dim);cursor:pointer;transition:all .2s}
+.install-tab:first-child{border-radius:6px 0 0 6px}
+.install-tab:last-child{border-radius:0 6px 6px 0}
+.install-tab:not(:first-child){border-left:none}
+.install-tab.active{background:var(--bg3);color:var(--amber);border-color:var(--amber-dim)}
+.install-tab:hover:not(.active){color:var(--text);border-color:var(--border-accent)}
+.install-panel{display:none}
+.install-panel.active{display:block}
+.install-alt{font-size:14px;color:var(--text-dim);margin-top:12px}
+.install-alt a{color:var(--amber);text-decoration:none;border-bottom:1px solid var(--amber-dim)}
+.install-alt a:hover{color:var(--text-bright);border-color:var(--amber)}
+.os-label{font-size:12px;color:var(--text-dim);margin-bottom:10px;letter-spacing:.5px;text-transform:uppercase;font-family:var(--font-display)}
+.install-note{font-size:12px;color:var(--text-dim);margin-top:6px;margin-bottom:16px}
+.install-note:last-child{margin-bottom:0}
+.inspect{margin:-4px 0 16px}
+.inspect summary{font-size:12px;color:var(--amber);cursor:pointer;font-family:var(--font-display);letter-spacing:.5px}
+.inspect summary:hover{color:var(--text-bright)}
+.inspect .install-cmd{margin-top:8px;font-size:13px}
+.inspect .install-cmd code{white-space:pre}
+
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:32px;align-items:start;margin-top:24px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:24px}}
+.hero-main{min-width:0}
+.hero-main .hero-text{margin-top:0}
+
+.license-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:28px 24px;position:relative;display:flex;flex-direction:column;gap:14px}
+.license-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--amber);border-radius:12px 12px 0 0}
+.license-card .label{font-family:var(--font-display);font-size:13px;color:var(--amber);letter-spacing:1.5px;text-transform:uppercase;margin:0}
+.license-card h3{font-family:var(--font-display);font-size:20px;color:var(--text-bright);font-weight:600;line-height:1.3}
+.license-card p{font-size:14px;color:var(--text-dim);line-height:1.5;margin:0}
+.license-card .trial-note{font-size:13px;color:var(--teal);font-family:var(--font-display);letter-spacing:.5px}
+.license-card a.buy-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:var(--font-display);font-size:14px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--bg);background:var(--amber);padding:12px 20px;border-radius:8px;text-decoration:none;transition:all .2s;border:1px solid var(--amber);margin-top:4px}
+.license-card a.buy-btn:hover{background:var(--text-bright);border-color:var(--text-bright);transform:translateY(-1px)}
+.license-card a.buy-btn::after{content:'›';font-size:18px;line-height:1}
+.license-card .price{font-family:var(--font-display);color:var(--text-bright);font-size:30px;font-weight:600;line-height:1}
+.license-card .price small{font-size:14px;color:var(--text-dim);font-weight:500;letter-spacing:.5px}
+.license-card .price-alt{font-size:13px;color:var(--text-dim);margin-top:-6px}
+.license-card ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+.license-card li{font-size:13px;color:var(--text-dim);padding-left:18px;position:relative;line-height:1.45}
+.license-card li::before{content:'›';position:absolute;left:4px;color:var(--amber)}
+.license-card .fine{font-size:12px;color:var(--text-dim);line-height:1.45}
+
+.pitch{max-width:1000px;margin:0 auto;padding:0 24px 64px}
+.pitch h2{font-family:var(--font-display);font-size:22px;color:var(--text-bright);margin-bottom:24px;font-weight:600}
+.pitch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.pitch-card{background:var(--bg2);border:1px solid var(--border);border-left:4px solid var(--teal);border-radius:12px;padding:22px 24px}
+.pitch-card:nth-child(2){border-left-color:var(--amber)}
+.pitch-card:nth-child(3){border-left-color:var(--teal-dim)}
+.pitch-card h3{font-family:var(--font-display);font-size:16px;color:var(--text-bright);font-weight:600;margin-bottom:8px}
+.pitch-card p{font-size:14px;color:var(--text-dim);line-height:1.55}
+
+.features{max-width:1000px;margin:0 auto;padding:0 24px 64px}
+.features h2{font-family:var(--font-display);font-size:22px;color:var(--text-bright);margin-bottom:32px;font-weight:600}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.feature-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px;transition:border-color .2s}
+.feature-card:hover{border-color:var(--border-accent)}
+.feature-card .icon{font-size:24px;margin-bottom:12px}
+.feature-card h3{font-family:var(--font-display);font-size:16px;color:var(--text-bright);font-weight:600;margin-bottom:8px}
+.feature-card p{font-size:14px;color:var(--text-dim);line-height:1.5}
+
+/* Screenshot gallery */
+.gallery{max-width:1000px;margin:0 auto;padding:0 24px 64px;position:relative}
+.gallery h2{font-family:var(--font-display);font-size:22px;color:var(--text-bright);margin-bottom:32px;font-weight:600}
+.gallery-wrap{position:relative}
+.gallery-track{display:flex;gap:20px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none;padding:8px 0}
+.gallery-track::-webkit-scrollbar{display:none}
+.gallery-item{flex:0 0 auto;border-radius:12px;overflow:hidden;border:1px solid var(--border);transition:border-color .3s,transform .2s;position:relative;cursor:pointer}
+.gallery-item:hover{border-color:var(--amber-dim);transform:translateY(-2px)}
+.gallery-item img{display:block;height:320px;width:auto;object-fit:cover}
+.gallery-item .caption{position:absolute;bottom:0;left:0;right:0;padding:10px 14px;background:linear-gradient(transparent,rgba(10,14,20,.92));font-family:var(--font-display);font-size:13px;color:var(--text);letter-spacing:.5px}
+.gallery-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--bg2);color:var(--text);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;z-index:2}
+.gallery-btn:hover{border-color:var(--amber);color:var(--amber);background:var(--bg3)}
+.gallery-btn.left{left:-16px}
+.gallery-btn.right{right:-16px}
+
+/* Lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:10000;display:none;align-items:center;justify-content:center;cursor:zoom-out}
+.lightbox.active{display:flex}
+.lightbox img{max-width:92vw;max-height:90vh;border-radius:8px;box-shadow:0 8px 40px rgba(0,0,0,.6)}
+.lightbox-close{position:absolute;top:20px;right:24px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.5);color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lightbox-close:hover{border-color:var(--amber);color:var(--amber)}
+.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.5);color:#fff;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lightbox-nav:hover{border-color:var(--amber);color:var(--amber)}
+.lightbox-nav.prev{left:20px}
+.lightbox-nav.next{right:20px}
+.lightbox-caption{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-family:var(--font-display);font-size:14px;color:var(--text);letter-spacing:.5px;background:rgba(0,0,0,.6);padding:8px 20px;border-radius:8px;white-space:nowrap}
+
+.deploy{max-width:1000px;margin:0 auto;padding:0 24px 64px}
+.deploy h2{font-family:var(--font-display);font-size:22px;color:var(--text-bright);margin-bottom:32px;font-weight:600}
+.deploy-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:640px){.deploy-grid{grid-template-columns:1fr}}
+.deploy-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:28px;position:relative;overflow:hidden}
+.deploy-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;border-radius:12px 0 0 12px}
+.deploy-card.docker::before{background:var(--teal)}
+.deploy-card.k8s::before{background:var(--amber)}
+.deploy-card h3{font-family:var(--font-display);font-size:18px;color:var(--text-bright);font-weight:600;margin-bottom:8px}
+.deploy-card .time{font-family:var(--font-display);font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
+.deploy-card.docker .time{color:var(--teal)}
+.deploy-card.k8s .time{color:var(--amber)}
+.deploy-card ul{list-style:none;padding:0}
+.deploy-card li{font-size:14px;color:var(--text-dim);padding:4px 0;padding-left:20px;position:relative}
+.deploy-card li::before{content:'›';position:absolute;left:4px;color:var(--text-dim)}
+
+.requirements{max-width:1000px;margin:0 auto;padding:0 24px 64px}
+.requirements h2{font-family:var(--font-display);font-size:22px;color:var(--text-bright);margin-bottom:24px;font-weight:600}
+.req-list{display:flex;flex-wrap:wrap;gap:12px}
+.req-pill{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:8px 16px;font-size:14px;color:var(--text)}
+
+footer{max-width:1000px;margin:0 auto;padding:32px 24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+footer a{color:var(--text-dim);text-decoration:none;font-size:14px;transition:color .2s}
+footer a:hover{color:var(--amber)}
+footer .copy{font-size:13px;color:var(--text-dim)}
+
+@media(max-width:600px){
+  .hero-text{font-size:28px}
+  .hero-sub{font-size:16px}
+  header{padding:32px 16px 0}
+  .features,.deploy,.requirements,.gallery,.pitch{padding-left:16px;padding-right:16px}
+  .gallery-item img{height:220px}
+  .gallery-btn{display:none}
+  .lightbox-nav{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="lcars-bar" style="margin:0 24px"></div>
+
+<header>
+  <div class="logo-row">
+    <img src="/logo.png" alt="PatchPilot" width="52" height="52">
+    <h1>PatchPilot</h1>
+    <span id="version-badge">v1.9</span>
+  </div>
+  <div class="hero-grid">
+    <div class="hero-main">
+      <div class="hero-text">Patch Linux, macOS&nbsp;&amp;&nbsp;Windows from one&nbsp;dashboard. Your Macs&nbsp;included.</div>
+      <p class="hero-sub">Self-hosted and agentless: PatchPilot connects over SSH, so there's nothing to install or keep updated on your hosts. apt, dnf, Homebrew, softwareupdate, the Mac App Store, winget and Windows Update, with live output, schedules and encrypted backups. Deploy with Docker&nbsp;Compose or Kubernetes in&nbsp;minutes.</p>
+
+      <div class="install-block">
+        <div class="install-label">Quick install</div>
+        <div class="install-tabs">
+          <button class="install-tab active" onclick="switchInstallTab('docker')">Docker</button>
+          <button class="install-tab" onclick="switchInstallTab('kubernetes')">Kubernetes</button>
+        </div>
+
+        <div class="install-panel active" id="install-docker">
+          <p class="os-label">Linux / macOS</p>
+          <div class="install-cmd" onclick="copyCmd(this)">
+            <code>curl -fsSL https://getpatchpilot.app/install.sh | bash</code>
+            <button class="copy-btn" onclick="event.stopPropagation();copyCmd(this.parentElement)">Copy</button>
+          </div>
+          <p class="install-note">Linux: installs Docker Engine automatically if it's missing (Debian / Ubuntu). macOS: start Docker Desktop first.</p>
+          <details class="inspect">
+            <summary>Prefer to read the script before running it?</summary>
+            <div class="install-cmd" onclick="copyCmd(this)">
+              <code>curl -fsSLo install.sh https://getpatchpilot.app/install.sh
+less install.sh
+bash install.sh</code>
+              <button class="copy-btn" onclick="event.stopPropagation();copyCmd(this.parentElement)">Copy</button>
+            </div>
+          </details>
+          <p class="os-label">Windows</p>
+          <div class="install-cmd" onclick="copyCmd(this)">
+            <code>irm https://getpatchpilot.app/install.ps1 | iex</code>
+            <button class="copy-btn" onclick="event.stopPropagation();copyCmd(this.parentElement)">Copy</button>
+          </div>
+          <p class="install-note">Run in PowerShell as Administrator. Installs Python &amp; Docker Desktop automatically via winget.</p>
+        </div>
+
+        <div class="install-panel" id="install-kubernetes">
+          <div class="install-cmd" onclick="copyCmd(this)">
+            <code>curl -fsSL https://getpatchpilot.app/install.sh | bash -s -- --k3s</code>
+            <button class="copy-btn" onclick="event.stopPropagation();copyCmd(this.parentElement)">Copy</button>
+          </div>
+          <p class="install-note">Requires a running k3s / Kubernetes cluster with Traefik and cert-manager. TLS via Let's Encrypt, or bring your own certificate for internal hostnames.</p>
+        </div>
+
+        <p class="install-alt">Or: <a href="https://github.com/linit01/patchpilot">view on GitHub</a> · <a href="https://github.com/linit01/patchpilot/releases">download release</a></p>
+      </div>
+    </div>
+
+    <aside class="license-card">
+      <span class="label">License</span>
+      <h3>One installation, unlimited hosts</h3>
+      <div class="price">$39.99 <small>/ year</small></div>
+      <p class="price-alt">or $5.99 / month</p>
+      <ul>
+        <li>14-day free trial of everything except backup &amp; restore</li>
+        <li>After the trial, a license keeps checks, patching and schedules running</li>
+        <li>Each license activates on one PatchPilot installation</li>
+      </ul>
+      <p class="trial-note">30-day money-back guarantee</p>
+      <a class="buy-btn" href="https://checkout.freemius.com/app/28811/plan/47418/">Buy a License</a>
+      <p class="fine">Checkout and billing handled by Freemius.</p>
+    </aside>
+  </div>
+</header>
+
+<section class="pitch">
+  <div class="lcars-bar" style="margin-bottom:32px"></div>
+  <h2>Why PatchPilot</h2>
+  <div class="pitch-grid">
+    <div class="pitch-card">
+      <h3>Mixed fleets, Macs included</h3>
+      <p>Most self-hosted patch tools stop at Linux and Windows. PatchPilot patches Homebrew, macOS softwareupdate and Mac App Store apps right next to apt, dnf, winget and Windows Update.</p>
+    </div>
+    <div class="pitch-card">
+      <h3>No agents to babysit</h3>
+      <p>Nothing to install on your hosts, no agent fleet to update. Run a one-line setup script per host and you're done; on Linux and Windows it creates a dedicated, key-only <code>patchpilot</code> account.</p>
+    </div>
+    <div class="pitch-card">
+      <h3>More than an Ansible playbook</h3>
+      <p>Ansible runs underneath. PatchPilot adds what a playbook doesn't give you: a live view of every host, maintenance windows, exclusions, alerts that explain failures, history and roles.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gallery">
+  <div class="lcars-bar" style="margin-bottom:32px"></div>
+  <h2>See it in action</h2>
+  <div class="gallery-wrap">
+    <button class="gallery-btn left" onclick="scrollGallery(-1)" aria-label="Previous">&#8249;</button>
+    <div class="gallery-track" id="gallery-track">
+      <div class="gallery-item" onclick="openLightbox(0)"><img src="/screenshots/01-dashboard.jpg" alt="Dashboard"><div class="caption">Dashboard — hosts, status &amp; pending updates</div></div>
+      <div class="gallery-item" onclick="openLightbox(1)"><img src="/screenshots/02-dashboard-trial.jpg" alt="Trial banner"><div class="caption">Trial mode — 14-day evaluation period</div></div>
+      <div class="gallery-item" onclick="openLightbox(2)"><img src="/screenshots/03-setup-welcome.jpg" alt="Setup wizard"><div class="caption">Setup wizard — guided first-run config</div></div>
+      <div class="gallery-item" onclick="openLightbox(3)"><img src="/screenshots/04-setup-backup.jpg" alt="Backup configuration"><div class="caption">Backup storage — local or NFS</div></div>
+      <div class="gallery-item" onclick="openLightbox(4)"><img src="/screenshots/05-login.jpg" alt="Login screen"><div class="caption">Login — sign-in with read-only status panel</div></div>
+      <div class="gallery-item" onclick="openLightbox(5)"><img src="/screenshots/06-ssh-key.jpg" alt="SSH key management"><div class="caption">SSH keys — encrypted storage with file upload</div></div>
+      <div class="gallery-item" onclick="openLightbox(6)"><img src="/screenshots/07-add-host.jpg" alt="Add host"><div class="caption">Add host — SSH key, tags, auto-reboot</div></div>
+      <div class="gallery-item" onclick="openLightbox(7)"><img src="/screenshots/08-schedule.jpg" alt="Patch schedule"><div class="caption">Schedules — cron-style maintenance windows</div></div>
+      <div class="gallery-item" onclick="openLightbox(8)"><img src="/screenshots/09-web-installer.jpg" alt="Web installer"><div class="caption">Web installer — browser-based deploy wizard</div></div>
+    </div>
+    <button class="gallery-btn right" onclick="scrollGallery(1)" aria-label="Next">&#8250;</button>
+  </div>
+</section>
+
+<section class="features">
+  <div class="lcars-bar" style="margin-bottom:32px"></div>
+  <h2>What you get</h2>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="icon">📊</div>
+      <h3>Live dashboard</h3>
+      <p>See which hosts are up to date, which need patches, and which need attention — at a glance. Background checks run continuously on your interval.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">⚡</div>
+      <h3>One-click patching</h3>
+      <p>Select hosts, click patch, watch real-time streaming output. apt, dnf, yum, Homebrew, macOS softwareupdate, Mac App Store, winget and Windows Update.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🩺</div>
+      <h3>Alerts that name the fix</h3>
+      <p>When a check fails, PatchPilot tells you why — SSH unreachable vs. fact gathering failed — and the remedy for known causes, like an unaccepted Xcode license. Slow hosts aren't mislabelled as down.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">📅</div>
+      <h3>Maintenance windows</h3>
+      <p>Cron-style schedules with timezone support and a per-window retry cap, so a host that can't finish patching isn't hammered all night. Optional auto-reboot per host.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🎯</div>
+      <h3>Package exclusions</h3>
+      <p>Skip specific Mac App Store apps, winget packages or macOS system updates (e.g. Command Line Tools) while everything else patches. IDs are shown next to each pending package, ready to copy.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🍎</div>
+      <h3>Mac housekeeping</h3>
+      <p>Every scan flags duplicate copies of the same app in /Applications, with full paths, so stale installs don't hide from updates.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🔑</div>
+      <h3>SSH done carefully</h3>
+      <p>Keys and sudo passwords encrypted at rest (Fernet / AES). Per-host key, user and port. Host keys verified and remembered; sudo passwords never appear on a command line.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">💾</div>
+      <h3>Backup &amp; restore</h3>
+      <p>Encrypted backups with retention policies to local or NFS storage. Full restore of database, SSH keys and settings — your license re-binds automatically on the new install.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🔒</div>
+      <h3>Roles &amp; ownership</h3>
+      <p>Three roles: Full Admin sees everything, Admins manage only the hosts, keys and schedules they own, Viewers get read-only access.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">⬆️</div>
+      <h3>In-app updates</h3>
+      <p>One-click upgrades for Docker Compose and Kubernetes. On Kubernetes, updates apply the release's manifest changes too — not just new image tags.</p>
+    </div>
+  </div>
+</section>
+
+<section class="deploy">
+  <h2>Two deployment paths</h2>
+  <div class="deploy-grid">
+    <div class="deploy-card docker">
+      <h3>Docker Compose</h3>
+      <div class="time">~5 minutes</div>
+      <ul>
+        <li>Single host, quickest setup</li>
+        <li>HTTP on port 8080 (add your own reverse proxy for HTTPS)</li>
+        <li>PostgreSQL, backend, and frontend containers</li>
+        <li>Local or NFS backup volumes</li>
+        <li>Ideal for homelabs and small offices</li>
+      </ul>
+    </div>
+    <div class="deploy-card k8s">
+      <h3>K3s / Kubernetes</h3>
+      <div class="time">~10 minutes</div>
+      <ul>
+        <li>Cluster deployment with Traefik ingress</li>
+        <li>TLS via cert-manager + Let's Encrypt, or your own cert for internal names like <code>*.lan</code></li>
+        <li>NFS, local-path or any dynamic StorageClass</li>
+        <li>Multi-arch images (amd64 + arm64)</li>
+        <li>Browser-based install wizard or CLI, same options</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="requirements">
+  <h2>Requirements</h2>
+  <div class="req-list">
+    <div class="req-pill">Docker Engine (Linux) or Docker Desktop (macOS / Windows)</div>
+    <div class="req-pill">Docker Compose plugin</div>
+    <div class="req-pill">Python 3 (for web installer)</div>
+    <div class="req-pill">Linux, macOS, or Windows server host</div>
+    <div class="req-pill">SSH access to managed hosts — no agent</div>
+    <div class="req-pill">Kubernetes + Traefik + cert-manager (k3s path)</div>
+  </div>
+</section>
+
+<div class="lcars-bar" style="margin:0 24px"></div>
+
+<footer>
+  <div>
+    <a href="https://github.com/linit01/patchpilot">GitHub</a> &nbsp;·&nbsp;
+    <a href="https://github.com/linit01/patchpilot/releases">Releases</a> &nbsp;·&nbsp;
+    <a href="https://github.com/linit01/patchpilot/blob/main/QUICKSTART.md">Quick Start</a> &nbsp;·&nbsp;
+    <a href="https://github.com/linit01/patchpilot/blob/main/README.md">Docs</a> &nbsp;·&nbsp;
+    <a href="https://github.com/linit01/patchpilot/issues">Support</a>
+  </div>
+  <div class="copy">&copy; 2026 PatchPilot</div>
+</footer>
+
+<!-- Lightbox overlay -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+  <button class="lightbox-nav prev" onclick="event.stopPropagation();navLightbox(-1)">&#8249;</button>
+  <img id="lightbox-img" src="" alt="">
+  <button class="lightbox-nav next" onclick="event.stopPropagation();navLightbox(1)">&#8250;</button>
+  <div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
+
+<script>
+function copyCmd(el){
+  const code=el.querySelector('code');
+  navigator.clipboard.writeText(code.textContent.trim());
+  const btn=el.querySelector('.copy-btn');
+  btn.textContent='Copied';
+  btn.classList.add('copied');
+  setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied')},2000);
+}
+function switchInstallTab(mode){
+  document.querySelectorAll('.install-block > .install-tabs .install-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.install-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelector('.install-block > .install-tabs .install-tab[onclick*="\''+mode+'\'"]').classList.add('active');
+  document.getElementById('install-'+mode).classList.add('active');
+}
+function scrollGallery(dir){
+  const track=document.getElementById('gallery-track');
+  const item=track.querySelector('.gallery-item');
+  const scrollAmount=(item.offsetWidth+20)*dir;
+  track.scrollBy({left:scrollAmount,behavior:'smooth'});
+}
+
+// Version badge: show the latest GitHub release; keep the hardcoded value if the API is unreachable.
+fetch('https://api.github.com/repos/linit01/patchpilot/releases/latest')
+  .then(r=>r.ok?r.json():null)
+  .then(d=>{if(d&&/^v\d+\.\d+/.test(d.tag_name||''))document.getElementById('version-badge').textContent=d.tag_name;})
+  .catch(()=>{});
+
+// Lightbox
+const lbImages=[];
+const lbCaptions=[];
+let lbIndex=0;
+document.querySelectorAll('.gallery-item').forEach((item,i)=>{
+  lbImages.push(item.querySelector('img').src);
+  lbCaptions.push(item.querySelector('.caption').textContent);
+});
+
+function openLightbox(i){
+  lbIndex=i;
+  const lb=document.getElementById('lightbox');
+  document.getElementById('lightbox-img').src=lbImages[i];
+  document.getElementById('lightbox-caption').textContent=lbCaptions[i];
+  lb.classList.add('active');
+  document.body.style.overflow='hidden';
+}
+function closeLightbox(e){
+  if(e&&e.target.tagName==='BUTTON') return;
+  document.getElementById('lightbox').classList.remove('active');
+  document.body.style.overflow='';
+}
+function navLightbox(dir){
+  lbIndex=(lbIndex+dir+lbImages.length)%lbImages.length;
+  document.getElementById('lightbox-img').src=lbImages[lbIndex];
+  document.getElementById('lightbox-caption').textContent=lbCaptions[lbIndex];
+}
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('lightbox').classList.contains('active'))return;
+  if(e.key==='Escape')closeLightbox();
+  if(e.key==='ArrowLeft')navLightbox(-1);
+  if(e.key==='ArrowRight')navLightbox(1);
+});
+</script>
+</body>
+</html>

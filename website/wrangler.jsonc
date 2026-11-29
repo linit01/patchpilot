@@ -1,0 +1,13 @@
+{
+  // getpatchpilot.app — static site served by the "patchpilot" Worker.
+  // Deploy from this folder:  npx wrangler deploy
+  "name": "patchpilot",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "./public"
+  },
+  // Keeps the Custom Domain attached across deploys (a past redeploy dropped it).
+  "routes": [
+    { "pattern": "getpatchpilot.app", "custom_domain": true }
+  ]
+}
