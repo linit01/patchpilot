@@ -703,9 +703,9 @@ input[type="checkbox"] {
     </div>
 
     <div class="sidebar-footer">
-        <div class="user-avatar">JS</div>
+        <div class="user-avatar">AD</div>
         <div class="user-info">
-            <div class="user-name">john</div>
+            <div class="user-name">admin</div>
             <div class="user-role">full_admin</div>
         </div>
         <button class="logout-btn" aria-label="Sign out">
@@ -745,9 +745,9 @@ input[type="checkbox"] {
     <div class="activity-bar-row">
         <span class="activity-bar-label">Activity</span>
         <div class="activity-pills">
-            <span class="activity-pill pill-running"><span class="pill-dot"></span>Patching frigate.lan</span>
-            <span class="activity-pill pill-success"><span class="pill-dot"></span>johns-mbp.lan up-to-date</span>
-            <span class="activity-pill pill-success"><span class="pill-dot"></span>nas01.lan patched · 12 pkgs</span>
+            <span class="activity-pill pill-running"><span class="pill-dot"></span>Patching host02.example.lan</span>
+            <span class="activity-pill pill-success"><span class="pill-dot"></span>host01.example.lan up-to-date</span>
+            <span class="activity-pill pill-success"><span class="pill-dot"></span>host03.example.lan patched · 12 pkgs</span>
             <span class="activity-pill pill-warning"><span class="pill-dot"></span>winsrv-01 needs reboot</span>
         </div>
     </div>
@@ -914,8 +914,8 @@ input[type="checkbox"] {
             <tbody>
                 <tr>
                     <td><input type="checkbox"></td>
-                    <td><strong style="color:var(--text-primary)">johns-mbp.lan</strong></td>
-                    <td class="mono">10.0.1.42</td>
+                    <td><strong style="color:var(--text-primary)">host01.example.lan</strong></td>
+                    <td class="mono">192.0.2.11</td>
                     <td>macOS 14.5</td>
                     <td><span class="status-badge status-up-to-date">● Up to Date</span></td>
                     <td>0</td>
@@ -924,8 +924,8 @@ input[type="checkbox"] {
                 </tr>
                 <tr>
                     <td><input type="checkbox" checked></td>
-                    <td><strong style="color:var(--text-primary)">frigate.lan</strong></td>
-                    <td class="mono">10.0.1.101</td>
+                    <td><strong style="color:var(--text-primary)">host02.example.lan</strong></td>
+                    <td class="mono">192.0.2.12</td>
                     <td>Ubuntu 24.04</td>
                     <td><span class="status-badge status-updates-avail">● Updates Available</span></td>
                     <td>14</td>
@@ -934,8 +934,8 @@ input[type="checkbox"] {
                 </tr>
                 <tr>
                     <td><input type="checkbox" checked></td>
-                    <td><strong style="color:var(--text-primary)">nas01.lan</strong></td>
-                    <td class="mono">10.0.1.20</td>
+                    <td><strong style="color:var(--text-primary)">host03.example.lan</strong></td>
+                    <td class="mono">192.0.2.13</td>
                     <td>Ubuntu 22.04</td>
                     <td><span class="status-badge status-updates-avail">● Updates Available</span></td>
                     <td>22</td>
@@ -945,7 +945,7 @@ input[type="checkbox"] {
                 <tr>
                     <td><input type="checkbox"></td>
                     <td><strong style="color:var(--text-primary)">winsrv-01</strong></td>
-                    <td class="mono">10.0.1.15</td>
+                    <td class="mono">192.0.2.14</td>
                     <td>Win Server 2022</td>
                     <td><span class="status-badge status-unreachable">● Unreachable</span></td>
                     <td>—</td>
@@ -954,8 +954,8 @@ input[type="checkbox"] {
                 </tr>
                 <tr>
                     <td><input type="checkbox" checked></td>
-                    <td><strong style="color:var(--text-primary)">k3s-ctrl.lan</strong></td>
-                    <td class="mono">10.0.1.10</td>
+                    <td><strong style="color:var(--text-primary)">host04.example.lan</strong></td>
+                    <td class="mono">192.0.2.10</td>
                     <td>Ubuntu 24.04</td>
                     <td><span class="status-badge status-updates-avail">● Updates Available</span></td>
                     <td>11</td>
@@ -991,7 +991,7 @@ input[type="checkbox"] {
     <div class="toast toast-success annot" data-annot="4">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
         <div class="toast-body">
-            <strong>nas01.lan patched</strong>
+            <strong>host03.example.lan patched</strong>
             12 packages updated, no reboot required.
         </div>
     </div>

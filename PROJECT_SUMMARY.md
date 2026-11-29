@@ -1,6 +1,6 @@
 # PatchPilot — Project Summary
 
-**Version:** 1.0.0
+**Version:** 1.9.3
 **Status:** GA — commercial licensing active, trial available, iOS app in TestFlight
 **Website:** [getpatchpilot.app](https://getpatchpilot.app)
 
@@ -8,7 +8,7 @@
 
 ## What It Is
 
-PatchPilot is a self-hosted patch management dashboard for Linux and macOS systems. It monitors update status across your fleet, runs patching via Ansible, and provides a dark-themed web UI with real-time progress streaming. It includes built-in backup/restore, scheduled patching, multi-user RBAC, and one-click application updates.
+PatchPilot is a self-hosted patch management dashboard for Linux, macOS and Windows systems. It monitors update status across your fleet, runs patching via Ansible, and provides a dark-themed web UI with real-time progress streaming. It includes built-in backup/restore, scheduled patching, multi-user RBAC, and one-click application updates.
 
 ## Deployment Modes
 
@@ -49,7 +49,7 @@ PatchPilot is a self-hosted patch management dashboard for Linux and macOS syste
 - **In-app updates** — automatic release checking (GitHub + Docker Hub fallback) with one-click updates for both Docker and Kubernetes
 - **Debug logging toggle** — runtime-switchable verbose logging via Settings → Advanced (no restart required)
 - **Backup & restore** — full application backup with optional encryption key export, retention policy with uninstall backup exclusion
-- **Licensing & trial** — 14-day free trial; LemonSqueezy-validated license keys with machine binding, periodic validation (7-day), 30-day grace period; backup/restore gated behind license
+- **Licensing & trial** — 14-day free trial; Freemius-validated license keys bound to the installation, periodic validation (7-day), 30-day grace period; backup/restore gated behind license
 - **Setup wizard** — first-run wizard covering admin account, settings, backup storage, and default SSH key
 - **In-app uninstall** — web-based uninstaller for both Docker Compose and Kubernetes deployments
 - **Control node protection** — detects when a managed host is also running PatchPilot; never auto-reboots it
@@ -70,7 +70,7 @@ patchpilot/
 │   ├── backup_restore.py       # Backup / restore logic
 │   ├── uninstall_api.py        # In-app uninstall (Docker + k8s)
 │   ├── update_checker.py       # Release checker + update execution (GitHub + Docker Hub)
-│   ├── license.py              # Trial/license management (LemonSqueezy integration)
+│   ├── license.py              # Trial/license management (Freemius integration)
 │   ├── encryption_utils.py     # Fernet encrypt/decrypt helpers
 │   └── requirements.txt
 ├── frontend/
@@ -124,6 +124,6 @@ patchpilot/
 - [x] Multi-user RBAC ← completed in v0.11.0
 - [x] Debug logging toggle ← completed in v0.11.0
 - [x] License & trial system ← completed in v0.11.1
-- [x] LemonSqueezy license validation ← completed in v0.12.0
+- [x] License validation ← LemonSqueezy in v0.12.0, moved to Freemius in v0.19.0-beta
 - [x] Landing page & curl installer ← completed in v0.11.1
 - [x] Repo sanitization & proprietary license ← completed in v0.11.1

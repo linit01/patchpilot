@@ -20,7 +20,7 @@
 #   Do not pipe "yes" into this script to bypass review.
 
 # Navigate to the project directory
-cd /Users/sanborn/github/patchpilot || exit
+cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit
 
 DOCKERHUB_REPO="linit01/patchpilot"
 

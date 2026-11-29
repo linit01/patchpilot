@@ -1,12 +1,12 @@
-# PatchPilot — Patch Management for Linux & macOS
+# PatchPilot — Patch Management for Linux, macOS & Windows
 
 # https://github.com/linit01/patchpilot
 
 # <img src="frontend/patchpilot-icon.jpeg" alt="" width="40"> PatchPilot
 
-**Automated patch management system for Linux and macOS hosts — real-time monitoring, secure SSH execution, and a dark-themed web dashboard.**
+**Automated patch management system for Linux, macOS and Windows hosts — real-time monitoring, secure SSH execution, and a dark-themed web dashboard.**
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![Version](https://img.shields.io/github/v/release/linit01/patchpilot?label=version&color=blue)
 ![License](https://img.shields.io/badge/license-Proprietary-blue)
 
 ---

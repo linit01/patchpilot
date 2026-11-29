@@ -1011,7 +1011,7 @@ async function deploy() {
   if (mode === 'docker' && $('docker_sudo_password')) $('docker_sudo_password').value = '';
 }
 
-/** Docker dashboard URL: same host you used to open this wizard (e.g. 10.0.1.111:9090 → :8080). */
+/** Docker dashboard URL: same host you used to open this wizard (e.g. 192.168.1.50:9090 → :8080). */
 function dockerDashboardUrl() {
   const h = window.location.hostname;
   if (h && h !== 'localhost' && h !== '127.0.0.1') return `http://${h}:8080`;

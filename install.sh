@@ -530,7 +530,7 @@ docker_start_services() {
 }
 
 # Host printed in Docker completion URLs — LAN IP when obvious, else localhost.
-# Override with PATCHPILOT_ACCESS_HOST=10.0.1.111 if detection is wrong on your box.
+# Override with PATCHPILOT_ACCESS_HOST=192.168.1.50 if detection is wrong on your box.
 docker_access_host() {
   if [[ -n "${PATCHPILOT_ACCESS_HOST:-}" ]]; then
     echo "${PATCHPILOT_ACCESS_HOST}"

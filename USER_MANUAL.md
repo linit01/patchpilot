@@ -91,7 +91,7 @@ PatchPilot fills the middle ground:
 | Python 3.8+ | Installer parses YAML config |
 | SSH access to every host you want to patch | PatchPilot is agentless — SSH is the contract |
 | (Optional) A domain + Cloudflare account | For HTTPS on K3s via DNS-01 |
-| (Optional) A LemonSqueezy or Freemius license key | After the 14-day trial |
+| (Optional) A PatchPilot license key (sold via Freemius) | After the 14-day trial |
 
 PatchPilot does **not** require root on the PatchPilot host (it does require the running user to be in the `docker` group on Linux). On *managed* hosts, it uses a scoped `NOPASSWD` sudoers fragment — never `ALL`.
 
@@ -315,7 +315,7 @@ PatchPilot starts in a **14-day free trial** on first-run setup. Everything work
 
 ### Activating
 
-**Settings → License**, paste your key (UUID format from LemonSqueezy or Freemius), click **Activate**. The backend validates with the provider, binds the key to your installation's UUID, and stores the result.
+**Settings → License**, paste the license key Freemius emailed you, click **Activate**. The backend validates with the provider, binds the key to your installation's UUID, and stores the result.
 
 ### Moving the license
 

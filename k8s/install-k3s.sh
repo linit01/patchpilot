@@ -146,7 +146,7 @@ _existing_secret_value() {
 # _pick_ip: from a space-separated list of addresses return a single one,
 # preferring IPv4. Dual-stack nodes report both an IPv4 and an IPv6 InternalIP;
 # concatenating them produces a broken ssh target like
-# "ssh 10.0.10.101 fd06:...:bb52 sudo rm -rf ...".
+# "ssh 192.168.1.50 fd00::50 sudo rm -rf ...".
 _pick_ip() {
   local addrs="$1" ip
   ip="$(printf '%s\n' ${addrs} | grep -m1 -E '^([0-9]{1,3}\.){3}[0-9]{1,3}$' || true)"

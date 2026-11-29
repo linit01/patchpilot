@@ -81,3 +81,9 @@ certs/*.key
 patchpilot.tgz
 patchpilot.tgz.b64
 .claude/
+
+# Private working notes and per-user files (kept locally, not published)
+HANDOFF.md
+PATCHPILOT-HANDOFF.md
+scripts/sanitize-for-public.sh
+xcuserdata/
