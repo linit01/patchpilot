@@ -1,6 +1,6 @@
 # PatchPilot — Project Summary
 
-**Version:** 1.9.3
+**Version:** 1.9.4
 **Status:** GA — commercial licensing active, trial available, iOS app in TestFlight
 **Website:** [getpatchpilot.app](https://getpatchpilot.app)
 

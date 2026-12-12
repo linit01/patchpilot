@@ -4,6 +4,13 @@ All notable changes to PatchPilot will be documented in this file.
 
 ---
 
+## [1.9.4] — 2026-12-12
+
+### Security
+- **click bumped to 8.3.3** (from 8.3.1) for CVE-2026-7246, a command injection through an unsanitized filename in `click.edit()`. The Click project disputes the CVE, and PatchPilot never calls `click.edit()`; click is only pulled in by uvicorn. The bump clears scanner alerts.
+
+---
+
 ## [1.9.3] — 2026-11-18
 
 ### Fixed
