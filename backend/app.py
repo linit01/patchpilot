@@ -104,6 +104,7 @@ from uninstall_api import router as uninstall_router
 from update_checker import router as update_router, periodic_update_check
 from license import router as license_router, license_set_pool, periodic_license_check, ensure_trial_for_existing_installs, enforce_trial_active, check_trial_active
 from retention import run_retention_once
+from check_grace import hold_within_grace, parse_grace_seconds, DEFAULT_GRACE_SECONDS
 
 # WebSocket connection manager for patch progress
 class ConnectionManager:
@@ -628,6 +629,14 @@ async def ensure_settings_table(pool):
                  'instead of discarding the whole run. Hosts that had not finished keep '
                  'their last known status and package list. Raise it for large fleets or '
                  'slow hosts.'),
+                ('unreachable_grace_seconds',
+                 os.getenv('UNREACHABLE_GRACE_SECONDS', str(DEFAULT_GRACE_SECONDS)),
+                 'How long in seconds a host must keep failing its update check before it '
+                 'is shown as unreachable (default 600 = 10 min; 0 shows it at once). '
+                 'Until then the host keeps its last known status and package list, and '
+                 'the alerts panel shows a warning instead of an error. This stops a laptop '
+                 'that sleeps between checks from flapping to unreachable. A host that is new '
+                 'or has never completed a check is shown as unreachable straight away.'),
                 # ── Network / HTTPS settings ───────────────────────────────────
                 ('app_base_url',     os.getenv('APP_BASE_URL', ''),
                  'Public base URL of this PatchPilot instance '
@@ -981,6 +990,21 @@ async def ensure_rbac_columns(pool):
         # will fall back to showing everything until columns exist.
 
 
+async def _get_unreachable_grace_seconds() -> int:
+    """The unreachable_grace_seconds setting; see check_grace.py."""
+    raw = None
+    try:
+        async with db.pool.acquire() as conn:
+            raw = await conn.fetchval(
+                "SELECT value FROM settings WHERE key = 'unreachable_grace_seconds'"
+            )
+    except Exception as e:
+        print(f"[CHECK] Could not read unreachable_grace_seconds, using default: {e}")
+    if raw is None:
+        raw = os.getenv('UNREACHABLE_GRACE_SECONDS')
+    return parse_grace_seconds(raw)
+
+
 # Background task to run Ansible check
 async def run_ansible_check_task(limit_hosts: list = None):
     """Background task to run Ansible check and update database.
@@ -1051,6 +1075,8 @@ async def run_ansible_check_task(limit_hosts: list = None):
     except Exception:
         known_hostnames = None  # on error, allow all (safe fallback)
 
+    unreachable_grace = await _get_unreachable_grace_seconds()
+
     # Update database with results
     for hostname, data in hosts_data.items():
         # Guard: skip hosts that were deleted mid-check
@@ -1058,6 +1084,12 @@ async def run_ansible_check_task(limit_hosts: list = None):
             print(f"[CHECK] Skipping {hostname} — not in DB (deleted during check?)")
             continue
         try:
+            # A host that just stopped answering (e.g. a laptop asleep) keeps its
+            # last known status until it has been failing for the grace period.
+            if await hold_within_grace(db, hostname, data, unreachable_grace):
+                print(f"[CHECK] {hostname}: unreachable, within {unreachable_grace}s grace "
+                      f"period — keeping last known status ({data.get('status_reason') or 'no reason'})")
+                continue
             host = await db.upsert_host(
                 hostname=hostname,
                 ip_address=data.get("ip_address", ""),

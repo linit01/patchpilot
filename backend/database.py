@@ -133,6 +133,35 @@ class DatabaseClient:
             except (ValueError, IndexError):
                 return False
 
+    async def hold_status_within_grace(self, hostname: str, reason: str,
+                                       grace_seconds: int) -> bool:
+        """Record an unreachable result without changing the host's status, if
+        the host is still inside its grace period.  Returns True if it was held.
+
+        Held only when the host has a real status from an earlier completed
+        check (not unknown, never checked, or already unreachable) and its
+        first consecutive failure, check_fail_at, is either unset or more
+        recent than grace_seconds ago.  Like record_check_incomplete, this
+        touches only check_fail_reason and check_fail_at, so status, packages
+        and last_checked stay as the last completed check left them.  One
+        statement, so the decision and the write cannot disagree.
+        """
+        query = """
+            UPDATE hosts
+            SET check_fail_reason = $2,
+                check_fail_at = COALESCE(check_fail_at, NOW())
+            WHERE hostname = $1
+              AND status IS NOT NULL
+              AND status NOT IN ('unreachable', 'unknown')
+              AND last_checked IS NOT NULL
+              AND (check_fail_at IS NULL
+                   OR check_fail_at > NOW() - make_interval(secs => $3::double precision))
+            RETURNING id
+        """
+        async with self.pool.acquire() as conn:
+            row = await conn.fetchrow(query, hostname, reason, float(grace_seconds))
+            return row is not None
+
     async def get_packages_for_host(self, host_id: str) -> List[Dict]:
         """Get all packages for a specific host"""
         query = "SELECT * FROM packages WHERE host_id = $1 ORDER BY package_name"

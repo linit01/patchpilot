@@ -4,6 +4,16 @@ All notable changes to PatchPilot will be documented in this file.
 
 ---
 
+## [Unreleased]
+
+### Changed
+- **A host that briefly stops answering no longer flips straight to Unreachable.** A laptop that sleeps between checks drops off the network, and its next check fails with "No route to host"; the dashboard used to turn red until the check after that found it again. Now a host keeps its last known status, update count and packages until it has been failing for the grace period, and the alerts panel shows a warning ("last check did not complete") with the reason instead of an error. Hosts that are new or have never completed a check are still shown as unreachable at once.
+
+### Added
+- **`unreachable_grace_seconds` setting** (default 600 = 10 min; 0 turns the grace period off; env `UNREACHABLE_GRACE_SECONDS`).
+
+---
+
 ## [1.9.4] — 2026-12-12
 
 ### Security
